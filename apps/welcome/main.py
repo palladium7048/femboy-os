@@ -104,11 +104,17 @@ class Welcome(Adw.Application):
         self.toasts.add_toast(Adw.Toast(title=text))
 
     def launch(self, argv):
-        if not shutil.which(argv[0]):
+        # A few packages use different executable names across nixpkgs
+        # revisions.  Keep the user-facing button working across both.
+        alternatives = {
+            "localsend_app": ("localsend_app", "localsend"),
+        }
+        command = next((name for name in alternatives.get(argv[0], (argv[0],)) if shutil.which(name)), None)
+        if command is None:
             self.toast(tr("Приложение недоступно в этой сессии", "Application is unavailable in this session"))
             return
         try:
-            subprocess.Popen(argv, start_new_session=True)
+            subprocess.Popen([command, *argv[1:]], start_new_session=True)
         except OSError as error:
             self.toast(str(error))
 
@@ -193,12 +199,9 @@ class Welcome(Adw.Application):
         self.launch(["cosmic-settings"] if "cosmic" in desktop else ["gnome-control-center"])
 
     def set_wallpaper(self, name):
-        desktop = os.environ.get("XDG_CURRENT_DESKTOP", "").lower()
         path = ART / "backgrounds/femboy-os" / name
-        if "gnome" in desktop:
-            settings = Gio.Settings.new("org.gnome.desktop.background")
-            settings.set_string("picture-uri", path.as_uri())
-            settings.set_string("picture-uri-dark", path.as_uri())
+        if shutil.which("femboy-wallpaper"):
+            subprocess.Popen(["femboy-wallpaper", str(path)], start_new_session=True)
             self.toast(tr("Обои изменены", "Wallpaper changed"))
         else:
             self.launch(["xdg-open", str(path.parent)])

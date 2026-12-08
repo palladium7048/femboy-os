@@ -11,7 +11,7 @@ Install from Nixpkgs first; pass a Flatpak ID only when Nixpkgs has no package:
   femboy-app-install some-new-app org.example.SomeNewApp
 
 Curated packages:
-  zen-browser  vlc  shotcut  obs-studio  mpv  steam  lutris
+  localsend  kitty  vlc  shotcut  obs-studio  mpv  steam  lutris
   vscode  neovim  rustup  python3  gimp  inkscape  krita  blender
   ollama  jupyter  vesktop  prismlauncher
 EOF

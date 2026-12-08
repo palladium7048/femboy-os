@@ -9,7 +9,9 @@ from gi.repository import Adw, Gio, Gtk, Gdk
 
 APPS = {
     "Избранное": [
-        ("Firefox", "firefox", "org.mozilla.firefox"),
+        ("Zen Browser", "zen-browser", ""),
+        ("LocalSend", "localsend", "org.localsend.localsend_app"),
+        ("Kitty", "kitty", "net.kovidgoyal.kitty"),
     ],
     "Видео и звук": [
         ("VLC", "vlc", "org.videolan.VLC"),
@@ -93,7 +95,10 @@ class Center(Adw.Application):
     def install(self, _button, nix_name, flatpak_name):
         terminal = os.environ.get("TERMINAL", "kitty")
         try:
-            subprocess.Popen([terminal, "--", "femboy-app-install", nix_name, flatpak_name], start_new_session=True)
+            args = [terminal, "--", "femboy-app-install", nix_name]
+            if flatpak_name:
+                args.append(flatpak_name)
+            subprocess.Popen(args, start_new_session=True)
         except OSError:
             pass
 

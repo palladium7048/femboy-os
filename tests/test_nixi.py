@@ -587,7 +587,14 @@ class LearnTests(TempHome):
         welcome = (ROOT / "apps/welcome/main.py").read_text()
         theme = (ROOT / "modules/theme.nix").read_text()
         self.assertIn('["localsend_app"]', welcome)
+        self.assertIn('"localsend_app": ("localsend_app", "localsend")', welcome)
         self.assertIn('"LocalSend.desktop"', theme)
+
+    def test_wallpaper_refreshes_hyprland(self):
+        script = (ROOT / "scripts/femboy-wallpaper.sh").read_text()
+        self.assertIn('wallpaper="${1:-${FBO_WALLPAPER:-}}"', script)
+        self.assertIn("hyprctl hyprpaper preload", script)
+        self.assertIn("hyprctl hyprpaper wallpaper", script)
 
     def test_fastfetch_uses_approved_nixi_art_in_kitty_only(self):
         common = (ROOT / "modules/common.nix").read_text()
