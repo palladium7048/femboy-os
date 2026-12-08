@@ -1,0 +1,92 @@
+{
+  "id": "rust",
+  "title": "Rust для Femboy OS",
+  "emoji": "🦀",
+  "summary": "Основы Rust и сборка быстрых программ для Femboy OS через Nix.",
+  "units": [
+    {
+      "id": "start",
+      "title": "Первая программа",
+      "lessons": [
+        {
+          "id": "rs-start-1",
+          "title": "Cargo и hello world",
+          "xp": 15,
+          "exercises": [
+            {"type": "read", "title": "Инструменты на один сеанс", "text": "Компилятор Rust не нужно ставить в систему навсегда. Достаточно временной оболочки: nix shell nixpkgs#cargo nixpkgs#rustc. Cargo — менеджер проектов: он создаёт их, собирает, запускает и тестирует."},
+            {"type": "command", "q": "Запусти временную оболочку с cargo и rustc из nixpkgs.", "accepts": ["nix shell nixpkgs#cargo nixpkgs#rustc", "nix shell nixpkgs#rustc nixpkgs#cargo"], "example": "nix shell nixpkgs#cargo nixpkgs#rustc", "explain": "Несколько пакетов перечисляют через пробел."},
+            {"type": "command", "q": "Создай новый проект hello.", "accepts": ["cargo new hello"], "example": "cargo new hello", "explain": "Появится папка hello с Cargo.toml и src/main.rs."},
+            {"type": "command", "q": "Собери и сразу запусти проект.", "accepts": ["cargo run"], "example": "cargo run", "explain": "cargo build только собирает, cargo run собирает и запускает, а cargo test запускает тесты."},
+            {"type": "fill", "q": "Вывод текста: println___(\"Привет!\");", "accepts": ["!"], "example": "!", "explain": "println! — макрос, поэтому у него восклицательный знак."}
+          ]
+        },
+        {
+          "id": "rs-start-2",
+          "title": "Переменные и владение",
+          "xp": 20,
+          "exercises": [
+            {"type": "fill", "q": "Изменяемая переменная: let ___ x = 5;", "accepts": ["mut"], "example": "mut", "explain": "По умолчанию переменные неизменяемы — это помогает находить ошибки заранее."},
+            {"type": "choice", "q": "Что произойдёт: let x = 5; x = 6;", "options": ["Ошибка компиляции: x неизменяемая", "x станет 6", "x останется 5 без ошибок", "Паника во время выполнения"], "answer": 0, "explain": "Компилятор Rust строгий, но дружелюбный: он объяснит ошибку и подскажет исправление."},
+            {"type": "choice", "q": "let a = String::from(\"hi\"); let b = a; Можно ли теперь использовать a?", "options": ["Нет — значение переехало (move) в b", "Да, a и b независимы", "Только для чтения", "Только в другой функции"], "answer": 0, "explain": "У значения один владелец. Чтобы получить копию, используй a.clone(), чтобы одолжить — &a."},
+            {"type": "choice", "q": "Что означает &a?", "options": ["Ссылку: значение одалживается без передачи владения", "Адрес в памяти для вычислений", "Логическое И", "Удаление a"], "answer": 0, "explain": "Ссылки позволяют читать значение, не забирая его у владельца."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "title": "Функции и типы",
+      "requires": ["start"],
+      "lessons": [
+        {
+          "id": "rs-types-1",
+          "title": "Функции",
+          "xp": 20,
+          "exercises": [
+            {"type": "fill", "q": "___ add(a: i32, b: i32) -> i32 { a + b }", "accepts": ["fn"], "example": "fn", "explain": "fn объявляет функцию. Типы параметров и результата указываются явно."},
+            {"type": "choice", "q": "Почему в add нет слова return?", "options": ["Последнее выражение без точки с запятой — это результат функции", "Rust не умеет возвращать значения", "return обязателен, это ошибка", "Это скрытый макрос"], "answer": 0, "explain": "Выражение a + b без «;» и есть возвращаемое значение."},
+            {"type": "choice", "q": "Что такое Option<T>?", "options": ["Значение, которого может не быть: Some(x) или None", "Необязательный комментарий", "Параметр командной строки", "Тип для настроек"], "answer": 0, "explain": "В Rust нет null. Отсутствие значения выражается явно, и компилятор заставляет тебя его обработать."}
+          ]
+        },
+        {
+          "id": "rs-types-2",
+          "title": "Структуры и перечисления",
+          "xp": 25,
+          "exercises": [
+            {"type": "fill", "q": "___ Mascot { name: String, xp: u32 }", "accepts": ["struct"], "example": "struct", "explain": "struct группирует связанные данные под одним именем."},
+            {"type": "fill", "q": "___ Mood { Happy, Sleepy, Curious }", "accepts": ["enum"], "example": "enum", "explain": "enum описывает значение, которое может быть одним из нескольких вариантов."},
+            {"type": "choice", "q": "Что требует match от тебя?", "options": ["Учесть все варианты значения", "Только первый вариант", "Написать default всегда", "Ничего"], "answer": 0, "explain": "Исчерпывающий match — любимая защита Rust: добавил вариант в enum, и компилятор покажет все места, которые нужно обновить."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg",
+      "title": "Rust на Femboy OS",
+      "requires": ["types"],
+      "lessons": [
+        {
+          "id": "rs-pkg-1",
+          "title": "Окружение разработчика",
+          "xp": 25,
+          "exercises": [
+            {"type": "fill", "q": "devShells.x86_64-linux.default = pkgs.___ { packages = with pkgs; [ cargo rustc rust-analyzer ]; };", "accepts": ["mkShell"], "example": "mkShell", "explain": "mkShell описывает окружение: все, кто откроет проект, получат одни и те же инструменты."},
+            {"type": "command", "q": "Войди в окружение разработчика проекта.", "accepts": ["nix develop"], "example": "nix develop", "explain": "Так же устроен devShell самого Femboy OS."},
+            {"type": "choice", "q": "Зачем в окружение добавляют rust-analyzer?", "options": ["Это сервер подсказок для редактора: автодополнение и ошибки на лету", "Он ускоряет программу", "Он нужен для запуска", "Он заменяет cargo"], "answer": 0, "explain": "Редактор общается с rust-analyzer и подсвечивает ошибки, пока ты пишешь."}
+          ]
+        },
+        {
+          "id": "rs-pkg-2",
+          "title": "Пакуем программу в пакет Nix",
+          "xp": 30,
+          "exercises": [
+            {"type": "read", "title": "buildRustPackage", "text": "Чтобы превратить проект на Rust в пакет Femboy OS, используют rustPlatform.buildRustPackage { pname = \"hello\"; version = \"0.1.0\"; src = ./.; cargoLock.lockFile = ./Cargo.lock; }. Nix соберёт программу в изолированной среде: результат одинаков на любом компьютере."},
+            {"type": "fill", "q": "rustPlatform.___ { pname = \"hello\"; version = \"0.1.0\"; src = ./.; cargoLock.lockFile = ./Cargo.lock; }", "accepts": ["buildRustPackage"], "example": "buildRustPackage", "explain": "Это стандартный способ собирать приложения на Rust в Nix."},
+            {"type": "choice", "q": "Зачем коммитить Cargo.lock для программы?", "options": ["Он фиксирует точные версии зависимостей, а Nix проверяет их по хэшам", "Он ускоряет запуск", "Он содержит исходный код", "Это необязательная формальность"], "answer": 0, "explain": "Без lock-файла Nix не знает, какие именно зависимости собирать, и воспроизводимость теряется."},
+            {"type": "command", "q": "Собери пакет из flake в текущей папке.", "accepts": ["nix build( [.])?", "nix build [.]#default"], "example": "nix build", "explain": "Результат появится по ссылке result/. Запустить можно командой nix run."}
+          ]
+        }
+      ]
+    }
+  ]
+}

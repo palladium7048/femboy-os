@@ -1,0 +1,109 @@
+{
+  "id": "linux",
+  "title": "Linux с нуля",
+  "emoji": "🐧",
+  "summary": "Терминал, файлы, текст, права, службы и сеть — на примерах из Femboy OS.",
+  "units": [
+    {
+      "id": "nav",
+      "title": "Ориентируемся в системе",
+      "lessons": [
+        {
+          "id": "linux-nav-1",
+          "title": "Где я? Команды pwd, ls, cd",
+          "xp": 10,
+          "exercises": [
+            {"type": "read", "title": "Терминал — это разговор", "text": "Терминал — окно, где ты говоришь с системой текстом. Ты пишешь команду, нажимаешь Enter, система отвечает. Здесь нет «неправильных» кнопок: ошибка — это просто сообщение, из которого можно узнать больше. Открой терминал в Femboy OS и пробуй вместе со мной."},
+            {"type": "choice", "q": "Какая команда показывает, в какой папке ты сейчас находишься?", "options": ["pwd", "cd", "ls", "whoami"], "answer": 0, "explain": "pwd — «print working directory»: печатает текущую папку."},
+            {"type": "command", "q": "Покажи список файлов в текущей папке.", "accepts": ["ls( -[a-zA-Z]+)?"], "example": "ls", "hint": "Две буквы, от слова list.", "explain": "ls показывает содержимое. С флагом -l — подробно, с -a — вместе со скрытыми файлами."},
+            {"type": "command", "q": "Перейди в папку Documents, которая лежит в текущей.", "accepts": ["cd (~/|[.]/)?Documents/?"], "example": "cd Documents", "hint": "cd — change directory.", "explain": "cd папка заходит внутрь. Без аргументов cd возвращает тебя домой."},
+            {"type": "choice", "q": "Что означает символ ~ в пути?", "options": ["Домашняя папка пользователя", "Корень системы", "Временная папка", "Папка с программами"], "answer": 0, "explain": "~ раскрывается в /home/твоё_имя. Так можно писать ~/Documents из любого места."},
+            {"type": "fill", "q": "Подняться на уровень выше: cd ___", "accepts": ["[.][.]/?"], "example": "..", "explain": ".. — родительская папка, . — текущая."}
+          ]
+        },
+        {
+          "id": "linux-nav-2",
+          "title": "Создаём, копируем, перемещаем",
+          "xp": 15,
+          "exercises": [
+            {"type": "command", "q": "Создай папку projects.", "accepts": ["mkdir projects/?"], "example": "mkdir projects", "explain": "mkdir — make directory. С флагом -p создаёт и вложенные: mkdir -p a/b/c."},
+            {"type": "command", "q": "Создай пустой файл notes.txt.", "accepts": ["touch notes[.]txt"], "example": "touch notes.txt", "explain": "touch создаёт пустой файл или обновляет время изменения существующего."},
+            {"type": "command", "q": "Скопируй notes.txt в backup.txt.", "accepts": ["cp notes[.]txt backup[.]txt"], "example": "cp notes.txt backup.txt", "explain": "cp откуда куда. Для папок нужен флаг -r."},
+            {"type": "command", "q": "Переименуй notes.txt в ideas.txt.", "accepts": ["mv notes[.]txt ideas[.]txt"], "example": "mv notes.txt ideas.txt", "explain": "В Linux переименование — это перемещение: mv старое новое."},
+            {"type": "choice", "q": "Что делает rm -r старая_папка?", "options": ["Удаляет папку со всем содержимым — без корзины", "Переносит её в корзину", "Только показывает размер", "Переименовывает её"], "answer": 0, "explain": "rm не использует корзину. Поэтому перед rm -r полезно выполнить ls и убедиться, что указал верный путь. Nixi всегда спрашивает подтверждение на такие команды."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Работа с текстом",
+      "requires": ["nav"],
+      "lessons": [
+        {
+          "id": "linux-text-1",
+          "title": "Читаем файлы",
+          "xp": 15,
+          "exercises": [
+            {"type": "command", "q": "Выведи содержимое файла /etc/os-release.", "accepts": ["cat /etc/os-release"], "example": "cat /etc/os-release", "hint": "cat — «соединить», но чаще им просто читают файлы.", "explain": "В этом файле система рассказывает о себе — например, что это Femboy OS."},
+            {"type": "command", "q": "Покажи только первые 5 строк файла log.txt.", "accepts": ["head -n ?5 log[.]txt", "head -5 log[.]txt"], "example": "head -n 5 log.txt", "explain": "head — начало файла, tail — конец. tail -f следит за файлом в реальном времени."},
+            {"type": "command", "q": "Покажи последние 20 строк файла log.txt.", "accepts": ["tail -n ?20 log[.]txt", "tail -20 log[.]txt"], "example": "tail -n 20 log.txt", "explain": "tail часто используют для логов: самое интересное обычно в конце."},
+            {"type": "choice", "q": "Какой инструмент удобен, чтобы листать длинный файл по страницам?", "options": ["less", "touch", "mkdir", "cp"], "answer": 0, "explain": "В less листают пробелом, ищут через /, выходят клавишей q."}
+          ]
+        },
+        {
+          "id": "linux-text-2",
+          "title": "Поиск и конвейеры",
+          "xp": 20,
+          "exercises": [
+            {"type": "command", "q": "Найди слово error в файле log.txt.", "accepts": ["grep (-i )?error log[.]txt", "rg (-i )?error log[.]txt"], "example": "grep error log.txt", "explain": "grep ищет строки с шаблоном. В Femboy OS есть и rg (ripgrep) — он быстрее и сам ходит по папкам."},
+            {"type": "choice", "q": "Что делает символ | (конвейер) между двумя командами?", "options": ["Передаёт вывод первой команды на вход второй", "Запускает обе команды параллельно в разных окнах", "Сохраняет вывод в файл", "Останавливает первую команду"], "answer": 0, "explain": "ls | wc -l — посчитать файлы: вывод ls становится входом wc."},
+            {"type": "command", "q": "Посчитай количество строк в файле log.txt.", "accepts": ["wc -l log[.]txt", "wc -l < log[.]txt"], "example": "wc -l log.txt", "explain": "wc считает строки (-l), слова (-w) и байты (-c)."},
+            {"type": "command", "q": "Выведи содержимое папки и оставь только строки со словом txt (через конвейер).", "accepts": ["ls ?\\| ?grep txt", "ls -[a-zA-Z]+ ?\\| ?grep txt"], "example": "ls | grep txt", "explain": "Маленькие команды, соединённые конвейером, — главный приём командной строки."},
+            {"type": "choice", "q": "Куда запишет вывод команда ls > files.txt?", "options": ["В файл files.txt (перезапишет его)", "В конец files.txt", "На экран", "В буфер обмена"], "answer": 0, "explain": ">  перезаписывает файл, >> дописывает в конец."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sys",
+      "title": "Система под контролем",
+      "requires": ["text"],
+      "lessons": [
+        {
+          "id": "linux-sys-1",
+          "title": "Пользователи и права",
+          "xp": 20,
+          "exercises": [
+            {"type": "command", "q": "Узнай, под каким пользователем ты работаешь.", "accepts": ["whoami", "id( -un)?"], "example": "whoami", "explain": "Обычный пользователь не может ломать систему. Для администрирования используют sudo — и только осознанно."},
+            {"type": "command", "q": "Покажи подробный список файлов с правами доступа.", "accepts": ["ls -l[a-zA-Z]*", "ls -[a-zA-Z]*l[a-zA-Z]*"], "example": "ls -l", "explain": "Строка вида -rwxr-xr-- читается так: тип, права владельца (rwx), группы (r-x), остальных (r--)."},
+            {"type": "command", "q": "Сделай скрипт run.sh исполняемым.", "accepts": ["chmod [+]x run[.]sh", "chmod u[+]x run[.]sh", "chmod 755 run[.]sh"], "example": "chmod +x run.sh", "explain": "chmod меняет права: +x добавляет право запуска."},
+            {"type": "choice", "q": "Почему не стоит запускать всё подряд через sudo?", "options": ["sudo даёт полный контроль над системой — ошибка может сломать её", "sudo замедляет компьютер", "sudo удаляет историю", "sudo работает только в Live-режиме"], "answer": 0, "explain": "Принцип наименьших привилегий: повышай права только для конкретного действия. Помощник Nixi вообще не получает root напрямую — только через запрос, который показывает тебе."}
+          ]
+        },
+        {
+          "id": "linux-sys-2",
+          "title": "Процессы и службы",
+          "xp": 20,
+          "exercises": [
+            {"type": "command", "q": "Покажи список всех процессов в системе.", "accepts": ["ps (aux|-e|-ef|ax|-A)"], "example": "ps aux", "explain": "ps — снимок процессов. Интерактивный монитор в Femboy OS — btop."},
+            {"type": "command", "q": "Посмотри состояние службы NetworkManager.", "accepts": ["systemctl status NetworkManager([.]service)?"], "example": "systemctl status NetworkManager", "explain": "systemd управляет службами. status показывает, работает ли служба и что она писала в журнал."},
+            {"type": "command", "q": "Покажи журнал текущей загрузки системы.", "accepts": ["journalctl -b"], "example": "journalctl -b", "explain": "journalctl читает системный журнал. -b — только с последней загрузки, -f — следить за новыми записями."},
+            {"type": "choice", "q": "Что делает kill 1234?", "options": ["Просит процесс с номером 1234 завершиться", "Удаляет файл 1234", "Перезагружает компьютер", "Убивает все процессы"], "answer": 0, "explain": "kill отправляет сигнал. Обычно это вежливая просьба завершиться (SIGTERM); kill -9 — принудительно, и использовать его стоит в последнюю очередь."}
+          ]
+        },
+        {
+          "id": "linux-sys-3",
+          "title": "Сеть и диски",
+          "xp": 20,
+          "exercises": [
+            {"type": "command", "q": "Покажи сетевые интерфейсы и их адреса.", "accepts": ["ip (a|addr|address)"], "example": "ip a", "explain": "ip — современный инструмент для сети. ip route покажет маршруты."},
+            {"type": "command", "q": "Покажи состояние сетевых устройств через NetworkManager.", "accepts": ["nmcli device( status)?", "nmcli d"], "example": "nmcli device status", "explain": "nmcli — консольный клиент NetworkManager: подключения, Wi-Fi, статус."},
+            {"type": "command", "q": "Покажи свободное место на дисках в человекочитаемом виде.", "accepts": ["df -h"], "example": "df -h", "explain": "-h — human-readable: гигабайты вместо блоков."},
+            {"type": "command", "q": "Покажи подключённые диски и их разделы деревом.", "accepts": ["lsblk"], "example": "lsblk", "explain": "lsblk безопасен: он только читает. А вот команды разметки вроде fdisk Nixi не запустит ни в каком режиме."}
+          ]
+        }
+      ]
+    }
+  ]
+}

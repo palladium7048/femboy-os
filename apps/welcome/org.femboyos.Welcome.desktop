@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Femboy OS · Welcome
+Name[ru]=Femboy OS · Добро пожаловать
+Comment=Your desktop, appearance and first steps
+Comment[ru]=Твой рабочий стол, оформление и первые шаги
+Exec=femboy-welcome
+Icon=femboy-os
+Categories=Settings;System;
+StartupNotify=true

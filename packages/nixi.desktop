@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Nixi
+Name[ru]=Nixi
+GenericName=Linux assistant and tutor
+GenericName[ru]=Ассистент и учитель Linux
+Comment=Ask, learn and get things done with Nixi
+Comment[ru]=Спрашивай, учись и делай дела вместе с Nixi
+Exec=femboy-nixi
+Icon=org.femboyos.Nixi
+Categories=Utility;System;Education;
+Keywords=assistant;ai;linux;learn;tutor;
+StartupNotify=true

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Femboy OS App Center
+Name[ru]=Центр приложений Femboy OS
+Comment=Nix-first application catalog
+Exec=femboy-app-center
+Icon=system-software-install
+Terminal=false
+Type=Application
+Categories=System;Utility;

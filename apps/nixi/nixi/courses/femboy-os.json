@@ -1,0 +1,137 @@
+{
+  "id": "femboy-os",
+  "title": "Femboy OS изнутри",
+  "emoji": "🌸",
+  "summary": "Как устроена наша система, как её безопасно обновлять и как разрабатывать программы именно под Femboy OS.",
+  "units": [
+    {
+      "id": "layout",
+      "title": "Как всё устроено",
+      "lessons": [
+        {
+          "id": "fbo-layout-1",
+          "title": "Система из текста",
+          "xp": 15,
+          "exercises": [
+            {"type": "read", "title": "Система описана конфигурацией", "text": "Femboy OS построена на NixOS. Вся система — программы, службы, оформление — описывается текстовыми файлами. Ты меняешь описание, система собирается заново, а предыдущие версии остаются в запасе. Поэтому с ней можно смело экспериментировать."},
+            {"type": "choice", "q": "Где лежит конфигурация установленной Femboy OS?", "options": ["/etc/nixos", "/usr/share/femboy", "/home/nixos", "/var/log"], "answer": 0, "explain": "Установщик кладёт туда flake.nix, configuration.nix, hardware-configuration.nix и папку femboy-os с модулями и профилями."},
+            {"type": "choice", "q": "Какой файл установщик создаёт под твоё конкретное железо?", "options": ["hardware-configuration.nix", "configuration.nix", "flake.lock", "theme/tokens.json"], "answer": 0, "explain": "hardware-configuration.nix описывает диски и модули ядра именно твоего компьютера. Его не копируют между машинами."},
+            {"type": "choice", "q": "Какие рабочие столы можно выбрать при установке?", "options": ["GNOME, COSMIC и Caelestia", "Только GNOME", "KDE и XFCE", "Только Hyprland"], "answer": 0, "explain": "Это профили в femboy-os/profiles: gnome.nix, cosmic.nix и caelestia.nix. Устанавливается один из них."},
+            {"type": "fill", "q": "Твоя система в flake называется nixosConfigurations.___", "accepts": ["femboy"], "example": "femboy", "explain": "Поэтому сборка выглядит так: .../etc/nixos#femboy."}
+          ]
+        },
+        {
+          "id": "fbo-layout-2",
+          "title": "Карта файлов Femboy OS",
+          "xp": 15,
+          "exercises": [
+            {"type": "choice", "q": "Где лежат настройки, общие для всех рабочих столов (сеть, звук, шрифты)?", "options": ["modules/common.nix", "profiles/gnome.nix", "theme/hyprland.conf", "scripts/femboy-update.sh"], "answer": 0, "explain": "common.nix подключается всегда. Профили добавляют только то, что относится к конкретному рабочему столу."},
+            {"type": "choice", "q": "В каком файле задана пастельная тема GNOME (акцент, иконки, курсор, обои)?", "options": ["modules/theme.nix", "modules/common.nix", "profiles/cosmic.nix", "packages/nekobox.nix"], "answer": 0, "explain": "theme.nix задаёт значения dconf: adw-gtk3, Papirus и курсор Catppuccin Mocha Mauve."},
+            {"type": "command", "q": "Покажи содержимое папки с конфигурацией Femboy OS в установленной системе.", "accepts": ["ls (-[a-zA-Z]+ )?/etc/nixos/femboy-os/?"], "example": "ls /etc/nixos/femboy-os", "explain": "Это твоя собственная копия — её можно редактировать. Она не изменится, пока ты сам этого не захочешь."},
+            {"type": "choice", "q": "Где живёт программа обновления femboy-update?", "options": ["scripts/femboy-update.sh, подключена модулем modules/maintenance.nix", "Внутри ядра", "В профиле GNOME", "Её нет, это просто алиас"], "answer": 0, "explain": "Модуль maintenance.nix превращает скрипт в команду femboy-update через writeShellApplication."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "title": "Обновления и откаты",
+      "requires": ["layout"],
+      "lessons": [
+        {
+          "id": "fbo-update-1",
+          "title": "Безопасное обновление",
+          "xp": 20,
+          "exercises": [
+            {"type": "choice", "q": "Что делает sudo femboy-update build?", "options": ["Собирает кандидата и показывает, что изменится, но не переключает систему", "Сразу переключает систему на новую версию", "Перезагружает компьютер", "Удаляет старые поколения"], "answer": 0, "explain": "build безопасен: он готовит новую версию рядом, показывает разницу замыканий и ждёт твоего решения. Заодно обновляет nixpkgs в копии конфигурации-кандидата."},
+            {"type": "command", "q": "Собери кандидата обновления, ничего не переключая.", "accepts": ["sudo femboy-update( build)?"], "example": "sudo femboy-update build", "explain": "Нужны права администратора, потому что результат сохраняется в /var/lib/femboy-os/updates."},
+            {"type": "command", "q": "Включи собранное и проверенное поколение.", "accepts": ["sudo femboy-update switch"], "example": "sudo femboy-update switch", "explain": "switch спросит подтверждение — нужно ввести yes. Автоматической перезагрузки нет."},
+            {"type": "command", "q": "Покажи сохранённые поколения системы.", "accepts": ["sudo femboy-update list"], "example": "sudo femboy-update list", "explain": "Каждое поколение — рабочая версия системы, в которую можно вернуться."},
+            {"type": "choice", "q": "Новая версия не загружается. Что делать?", "options": ["В меню загрузки выбрать предыдущее поколение", "Переустановить систему", "Удалить /etc/nixos", "Ничего, подождать"], "answer": 0, "explain": "Предыдущее поколение остаётся в меню systemd-boot. А из работающей системы поможет sudo femboy-update rollback."}
+          ]
+        },
+        {
+          "id": "fbo-update-2",
+          "title": "Откат и осторожность",
+          "xp": 20,
+          "exercises": [
+            {"type": "command", "q": "Вернись на предыдущее поколение из работающей системы.", "accepts": ["sudo femboy-update rollback"], "example": "sudo femboy-update rollback", "explain": "Внутри это nixos-rebuild switch --rollback."},
+            {"type": "fill", "q": "Внутри отката: nixos-rebuild switch --___", "accepts": ["rollback"], "example": "rollback", "explain": "Флаг --rollback переключает на предыдущее поколение."},
+            {"type": "choice", "q": "Вернёт ли откат системы случайно удалённые личные файлы?", "options": ["Нет — откат касается системы, а не домашней папки", "Да, все файлы вернутся", "Только документы", "Только если включена корзина"], "answer": 0, "explain": "Для личных файлов нужна отдельная резервная копия. Откат — это про систему."},
+            {"type": "choice", "q": "Когда безопасно удалять старые поколения?", "options": ["Когда ты убедился, что новое работает, и осознанно этого хочешь", "Сразу после обновления", "Никогда, они не занимают места", "Автоматически каждую ночь"], "answer": 0, "explain": "В Femboy OS автоматическая очистка выключена. Команды вроде nix-collect-garbage Nixi выполняет только после твоего подтверждения."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "title": "Меняем систему декларативно",
+      "requires": ["update"],
+      "lessons": [
+        {
+          "id": "fbo-config-1",
+          "title": "Устанавливаем программы",
+          "xp": 20,
+          "exercises": [
+            {"type": "command", "q": "Попробуй cowsay, не устанавливая его в систему: запусти оболочку с этой программой из nixpkgs.", "accepts": ["nix shell nixpkgs#cowsay"], "example": "nix shell nixpkgs#cowsay", "explain": "nix shell создаёт временное окружение. Закрыл оболочку — программа больше не мешает системе."},
+            {"type": "fill", "q": "В configuration.nix: environment.___ = [ pkgs.htop ];", "accepts": ["systemPackages"], "example": "systemPackages", "explain": "Пакеты из этого списка попадают в систему для всех пользователей."},
+            {"type": "choice", "q": "Ты дописал pkgs.htop в configuration.nix. Что дальше?", "options": ["Собрать и включить новую конфигурацию через femboy-update", "Перезагрузить компьютер", "Скопировать htop в /bin вручную", "Ничего: программа появится сама"], "answer": 0, "explain": "Сначала sudo femboy-update build, посмотреть изменения, затем switch."},
+            {"type": "choice", "q": "Почему в Nix-выражения нельзя вписывать пароли и ключи?", "options": ["Всё из них попадает в /nix/store, а он читаем всеми пользователями", "Nix не понимает пароли", "Это замедляет сборку", "Ключи нельзя хранить в текстовых файлах вообще"], "answer": 0, "explain": "Секреты храни вне хранилища Nix. Именно поэтому ключи Nixi лежат в ~/.config/femboy-os/*.key с правами 600."}
+          ]
+        },
+        {
+          "id": "fbo-config-2",
+          "title": "Свой модуль",
+          "xp": 25,
+          "exercises": [
+            {"type": "read", "title": "Модуль — это функция", "text": "Модуль выглядит так: { pkgs, ... }: { environment.systemPackages = [ pkgs.cowsay ]; }. Слева — что модуль получает, справа — что он настраивает. Сохрани его в my-module.nix рядом с configuration.nix и добавь путь в список imports."},
+            {"type": "fill", "q": "Включи SSH-сервер: services.___.enable = true;", "accepts": ["openssh"], "example": "openssh", "explain": "Большинство служб включаются так: services.имя.enable = true. Но подумай заранее, нужен ли тебе открытый порт."},
+            {"type": "choice", "q": "Как подключить свой файл my-module.nix к системе?", "options": ["Добавить ./my-module.nix в imports в configuration.nix", "Скопировать его в /bin", "Запустить его как скрипт", "Переименовать в flake.lock"], "answer": 0, "explain": "imports собирает несколько файлов в одну конфигурацию. Так устроен и сам Femboy OS: modules/default.nix импортирует common, theme, welcome и maintenance."},
+            {"type": "choice", "q": "Что значит '...' в { pkgs, ... }: ?", "options": ["Модуль принимает и другие аргументы, но не использует их", "Здесь пока ничего нет", "Файл не дописан", "Это комментарий"], "answer": 0, "explain": "Модулям передают много аргументов. Многоточие позволяет взять только нужные."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "title": "Разработка под Femboy OS",
+      "requires": ["config"],
+      "lessons": [
+        {
+          "id": "fbo-dev-1",
+          "title": "Рабочее окружение разработчика",
+          "xp": 25,
+          "exercises": [
+            {"type": "command", "q": "В папке проекта Femboy OS войди в окружение разработчика (там есть python, nixfmt, shellcheck, qemu, xorriso).", "accepts": ["nix develop"], "example": "nix develop", "explain": "devShell из flake.nix одинаков у всех, поэтому «у меня работает» означает «работает у всех»."},
+            {"type": "command", "q": "Проверь, что flake проекта корректно вычисляется.", "accepts": ["nix flake check( --no-build)?"], "example": "nix flake check", "explain": "С --no-build проверка быстрая: она только вычисляет конфигурации, не собирая их."},
+            {"type": "command", "q": "Собери live-образ Femboy OS из проекта.", "accepts": ["nix build [.]#iso", "nix build [.]#default", "nix build [.]#nixosConfigurations[.]femboy-iso[.]config[.]system[.]build[.]isoImage"], "example": "nix build .#iso", "explain": "Готовый образ окажется в result/iso/. Прежде чем записывать на флешку — проверь устройство через lsblk."},
+            {"type": "choice", "q": "Чем отличается профиль femboy-caelestia от femboy-gnome?", "options": ["Это Hyprland с оболочкой Quickshell/Caelestia вместо GNOME", "Это другая версия ядра", "Это настройки звука", "Ничем, названия разные"], "answer": 0, "explain": "Caelestia — оболочка поверх Hyprland, а не отдельное окружение рабочего стола. Профиль экспериментальный."}
+          ]
+        },
+        {
+          "id": "fbo-dev-2",
+          "title": "Пакуем своё приложение",
+          "xp": 30,
+          "exercises": [
+            {"type": "read", "title": "Как устроена femboy-update", "text": "Команда femboy-update — это обычный shell-скрипт, который модуль maintenance.nix заворачивает в пакет: pkgs.writeShellApplication { name = \"femboy-update\"; runtimeInputs = [ ... ]; text = ...; }. runtimeInputs — программы, которые скрипт вправе вызывать. writeShellApplication ещё и проверяет скрипт через shellcheck при сборке."},
+            {"type": "fill", "q": "pkgs.___ { name = \"hello-fbo\"; text = \"echo hi\"; }", "accepts": ["writeShellApplication"], "example": "writeShellApplication", "explain": "Это самый быстрый способ превратить скрипт в команду системы."},
+            {"type": "choice", "q": "Зачем нужен runtimeInputs?", "options": ["Чтобы перечислить программы, доступные скрипту при запуске", "Чтобы скрипт запускался быстрее", "Чтобы задать имя скрипта", "Чтобы скрыть скрипт"], "answer": 0, "explain": "Скрипт не должен полагаться на то, что нужная программа случайно установлена. Так он работает одинаково на любой Femboy OS."},
+            {"type": "choice", "q": "Где в проекте лежит исходник приветственного приложения Welcome?", "options": ["apps/welcome/main.py", "modules/welcome.nix", "profiles/gnome.nix", "theme/tokens.json"], "answer": 0, "explain": "Исходник — apps/welcome, пакет собирает packages/welcome.nix, а модуль modules/welcome.nix подключает его в систему и запуск при входе."},
+            {"type": "command", "q": "Проверь форматирование Nix-файла default.nix инструментом из окружения разработчика.", "accepts": ["nixfmt (--check )?default[.]nix"], "example": "nixfmt default.nix", "explain": "nixfmt приводит Nix-код к единому виду — такой код проще читать в обзоре изменений."}
+          ]
+        },
+        {
+          "id": "fbo-dev-3",
+          "title": "Nixi и её инструменты",
+          "xp": 20,
+          "exercises": [
+            {"type": "choice", "q": "Как Nixi получает доступ к компьютеру?", "options": ["Только через брокер инструментов с проверкой, подтверждениями и журналом", "Через постоянный root", "Через пароль, который ты ей сообщаешь", "Напрямую, без ограничений"], "answer": 0, "explain": "Модель не получает root. Любое действие проходит брокер: он разрешает, запрашивает подтверждение или запрещает."},
+            {"type": "choice", "q": "Где хранится журнал действий Nixi?", "options": ["~/.local/state/femboy-os/nixi/audit.jsonl", "/etc/nixos/log", "/tmp/nixi", "Он не ведётся"], "answer": 0, "explain": "Каждое действие записывается: что запросили, что разрешили и чем закончилось. Секреты в журнале скрываются."},
+            {"type": "choice", "q": "Чем режим ask отличается от auto?", "options": ["В ask Nixi спрашивает перед изменениями, в auto работает сама — но опасное всё равно требует подтверждения", "В auto у Nixi есть root", "В ask Nixi не умеет читать файлы", "Ничем"], "answer": 0, "explain": "Даже в auto действия вроде обновления системы, удаления поколений и перезагрузки требуют твоего «да». А форматирование дисков запрещено всегда."},
+            {"type": "command", "q": "Отмени последнюю запись файла, сделанную Nixi (покажи список точек отката).", "accepts": ["nixi undo( --list)?"], "example": "nixi undo --list", "explain": "Перед перезаписью файла Nixi сохраняет прежнее содержимое. nixi undo ID вернёт его."}
+          ]
+        }
+      ]
+    }
+  ]
+}

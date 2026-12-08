@@ -1,0 +1,39 @@
+@define-color accent_color #d3b7f0;
+@define-color accent_bg_color #8064a8;
+@define-color accent_fg_color #ffffff;
+@define-color surface #151019;
+@define-color surface_container #1d1723;
+@define-color surface_high #282030;
+@define-color text #f7f0fa;
+@define-color muted #c7bacd;
+
+.window, .background { background: @surface; color: @text; }
+headerbar { background: @surface_container; border-bottom: 1px solid alpha(@accent_color, 0.14); box-shadow: none; min-height: 58px; }
+viewswitcher button { border-radius: 999px; margin: 7px 3px; padding: 8px 18px; }
+viewswitcher button:checked { background: alpha(@accent_color, 0.18); color: @text; }
+.mascot-card { background: @surface_container; border: 1px solid alpha(@accent_color, 0.24); border-radius: 28px; padding: 18px; }
+.mascot-card picture { border-radius: 22px; background: alpha(@accent_color, 0.10); }
+.mascot-name { color: @text; font-size: 22px; font-weight: 800; }
+.mascot-identity { color: @accent_color; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; }
+.mascot-state { color: @muted; }
+.eyebrow { color: @accent_color; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+.page-title { color: @text; font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+
+.bubble { border-radius: 20px; padding: 10px 16px; }
+.bubble-nixi { background: @surface_container; border: 1px solid alpha(@accent_color, 0.12); border-bottom-left-radius: 6px; }
+.bubble-user { background: @accent_bg_color; color: @accent_fg_color; border-bottom-right-radius: 6px; }
+.bubble-user label { color: @accent_fg_color; }
+.bubble-error { background: alpha(@error_color, 0.14); }
+.tool-line { color: @muted; font-family: monospace; font-size: 12px; opacity: 0.65; margin-left: 8px; }
+
+.stat-card { background: @surface_container; border: 1px solid alpha(@accent_color, 0.12); border-radius: 18px; padding: 12px 18px; }
+.stat-number { font-size: 24px; font-weight: 800; }
+.course-card { border-radius: 20px; }
+.lesson-question { font-size: 19px; font-weight: 700; }
+.answer-ok { color: @success_color; font-weight: 700; }
+.answer-bad { color: @error_color; font-weight: 700; }
+.explain { color: @muted; opacity: 0.9; }
+entry.command-entry { font-family: monospace; font-size: 16px; padding: 10px 14px; }
+button.pill { border-radius: 999px; padding: 10px 22px; }
+button.pill:hover { background: @surface_high; }
+progressbar trough, progressbar progress { min-height: 10px; border-radius: 999px; }

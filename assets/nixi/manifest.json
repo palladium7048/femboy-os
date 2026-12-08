@@ -1,0 +1,45 @@
+{
+  "master": "icon-v2.png",
+  "canonical": {
+    "hair": "long lavender hair to upper back",
+    "footwear": "none; dark thigh-high stockings only",
+    "presentation": "adult feminine-presenting femboy"
+  },
+  "faces": {
+    "idle": "faces/happy-hi.png",
+    "happy": "faces/happy-hi.png",
+    "snack": "faces/face-13.png",
+    "excited": "faces/face-05.png",
+    "thinking": "faces/thinking-hi.png",
+    "wink": "faces/face-10.png",
+    "sleepy": "faces/face-11.png",
+    "love": "faces/face-14.png",
+    "cool": "faces/face-15.png",
+    "shocked": "faces/face-16.png",
+    "confused": "faces/thinking-hi.png",
+    "shy": "faces/face-18.png",
+    "success": "faces/happy-hi.png",
+    "working": "faces/thinking-hi.png",
+    "music": "faces/face-28.png",
+    "cat": "faces/face-29.png",
+    "hug": "faces/face-25.png",
+    "mask": "faces/face-30.png",
+    "blanket": "faces/face-31.png"
+  },
+  "poses": {
+    "wave": "poses/pose-01.png",
+    "thinking": "poses/pose-02.png",
+    "working": "poses/pose-03.png",
+    "success": "poses/pose-04.png",
+    "reach": "poses/pose-05.png",
+    "shy": "poses/pose-06.png",
+    "side": "poses/pose-07.png",
+    "back": "poses/pose-08.png",
+    "stretch": "poses/pose-09.png",
+    "star": "poses/pose-10.png",
+    "sleep": "poses/pose-11.png"
+  },
+  "sheets": {
+    "character": "icon-v2.png"
+  }
+}

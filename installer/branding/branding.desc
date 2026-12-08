@@ -1,0 +1,35 @@
+---
+componentName: femboy
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: Femboy OS
+  shortProductName: Femboy OS
+  version: "0.3 · Dark Lavender"
+  shortVersion: "0.3"
+  versionedName: Femboy OS · Dark Lavender
+  shortVersionedName: Femboy OS 0.3
+  bootloaderEntryName: Femboy OS
+  productUrl: ""
+  supportUrl: ""
+  knownIssuesUrl: ""
+  releaseNotesUrl: ""
+  donateUrl: ""
+images:
+  productIcon: logo.svg
+  productLogo: logo.svg
+  productWelcome: nixi-starlight.png
+style:
+  SidebarBackground: "#211A25"
+  SidebarText: "#C4B6CC"
+  SidebarTextCurrent: "#FFFFFF"
+  SidebarBackgroundCurrent: "#8064A8"
+slideshow: show.qml
+slideshowAPI: 2
+uploadServer:
+  type: none

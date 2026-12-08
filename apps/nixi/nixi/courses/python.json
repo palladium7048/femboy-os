@@ -1,0 +1,95 @@
+{
+  "id": "python",
+  "title": "Python для Femboy OS",
+  "emoji": "🐍",
+  "summary": "Основы Python и сборка своих программ так, как это делаем мы: через Nix, без хаоса в системе.",
+  "units": [
+    {
+      "id": "start",
+      "title": "Первые шаги",
+      "lessons": [
+        {
+          "id": "py-start-1",
+          "title": "Python без установки",
+          "xp": 15,
+          "exercises": [
+            {"type": "read", "title": "Python уже рядом", "text": "В Femboy OS системные программы не ставят случайными командами. Нужен Python? Достаточно временного окружения: nix shell nixpkgs#python3. Закроешь оболочку — система останется чистой. Для проектов позже появится постоянное окружение через nix develop."},
+            {"type": "command", "q": "Узнай версию Python.", "accepts": ["python3? (--version|-V)"], "example": "python3 --version", "explain": "На любой Femboy OS, где Python подключён, ответ будет одним и тем же — это обеспечивает Nix."},
+            {"type": "command", "q": "Запусти временную оболочку с Python из nixpkgs.", "accepts": ["nix shell nixpkgs#python3"], "example": "nix shell nixpkgs#python3", "explain": "Пакеты из nixpkgs можно брать на один сеанс, ничего не устанавливая."},
+            {"type": "fill", "q": "Выведи слово на экран: ___(\"Привет, Femboy OS!\")", "accepts": ["print"], "example": "print", "explain": "print печатает текст в терминал."},
+            {"type": "command", "q": "Запусти файл hello.py.", "accepts": ["python3? hello[.]py"], "example": "python3 hello.py", "explain": "Python читает файл сверху вниз и выполняет строки по очереди."},
+            {"type": "choice", "q": "Почему глобальный pip install в Femboy OS — плохая идея?", "options": ["Система собирается из хранилища Nix, а пакеты нужно подключать через Nix или окружение проекта", "pip не существует", "Python запрещает пакеты", "Это слишком медленно"], "answer": 0, "explain": "Зависимости проекта описывай в окружении (nix develop) — тогда их увидят и другие разработчики."}
+          ]
+        },
+        {
+          "id": "py-start-2",
+          "title": "Переменные и типы",
+          "xp": 15,
+          "exercises": [
+            {"type": "choice", "q": "Какого типа значение 3.14?", "options": ["float", "int", "str", "bool"], "answer": 0, "explain": "int — целые, float — дробные, str — строки, bool — True/False."},
+            {"type": "fill", "q": "Строка с подстановкой: name = \"Nixi\"; print(___\"Привет, {name}!\")", "accepts": ["f"], "example": "f", "explain": "f-строки подставляют значения переменных в фигурных скобках."},
+            {"type": "choice", "q": "Что выведет print(len([1, 2, 3]))?", "options": ["3", "6", "[1, 2, 3]", "Ошибку"], "answer": 0, "explain": "len возвращает количество элементов."},
+            {"type": "choice", "q": "Что такое словарь (dict)?", "options": ["Набор пар «ключ: значение»", "Список слов на английском", "Тип для дат", "Только числа"], "answer": 0, "explain": "{\"name\": \"Nixi\", \"xp\": 10} — словарь. Ключ \"name\" даёт значение \"Nixi\"."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "Логика программы",
+      "requires": ["start"],
+      "lessons": [
+        {
+          "id": "py-flow-1",
+          "title": "Условия и циклы",
+          "xp": 20,
+          "exercises": [
+            {"type": "fill", "q": "if x > 5:\n    print(\"много\")\n___:\n    print(\"мало\")", "accepts": ["else"], "example": "else", "explain": "else выполняется, когда условие в if ложно."},
+            {"type": "fill", "q": "Повтори три раза: for i in ___(3):", "accepts": ["range"], "example": "range", "explain": "range(3) даёт 0, 1, 2 — именно три значения."},
+            {"type": "choice", "q": "Что выведет цикл for i in range(2): print(i)?", "options": ["0 и 1", "1 и 2", "0, 1 и 2", "Ничего"], "answer": 0, "explain": "Отсчёт идёт с нуля, и верхняя граница не включается."},
+            {"type": "choice", "q": "Какой оператор проверяет равенство?", "options": ["==", "=", "=>", "!"], "answer": 0, "explain": "= присваивает значение, == сравнивает."}
+          ]
+        },
+        {
+          "id": "py-flow-2",
+          "title": "Функции",
+          "xp": 20,
+          "exercises": [
+            {"type": "fill", "q": "___ greet(name):\n    return f\"Привет, {name}!\"", "accepts": ["def"], "example": "def", "explain": "def объявляет функцию. Внутри return отдаёт результат."},
+            {"type": "choice", "q": "Что делает return?", "options": ["Возвращает значение и завершает функцию", "Печатает значение", "Повторяет функцию", "Удаляет функцию"], "answer": 0, "explain": "Без return функция вернёт None."},
+            {"type": "choice", "q": "Зачем нужны функции?", "options": ["Чтобы не повторять код и давать понятные имена шагам", "Чтобы программа работала быстрее", "Чтобы скрыть ошибки", "Они обязательны в Python"], "answer": 0, "explain": "Хорошая функция делает одно дело и называется глаголом: load_config, draw_window."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Программа для Femboy OS",
+      "requires": ["flow"],
+      "lessons": [
+        {
+          "id": "py-app-1",
+          "title": "Скрипт как команда",
+          "xp": 25,
+          "exercises": [
+            {"type": "choice", "q": "Что пишут первой строкой скрипта, чтобы он запускался сам, без слова python3?", "options": ["#!/usr/bin/env python3", "import python", "#python", "run python3"], "answer": 0, "explain": "Это shebang: он говорит системе, чем исполнять файл. env находит python3 в окружении — это важно в NixOS, где нет фиксированного /usr/bin/python3."},
+            {"type": "command", "q": "Сделай файл tool.py исполняемым.", "accepts": ["chmod [+]x tool[.]py", "chmod u[+]x tool[.]py", "chmod 755 tool[.]py"], "example": "chmod +x tool.py", "explain": "Теперь его можно запускать как ./tool.py."},
+            {"type": "fill", "q": "Код, который выполняется только при прямом запуске: if __name__ == \"___\":", "accepts": ["__main__"], "example": "__main__", "explain": "Так файл можно и запускать, и импортировать без побочных эффектов."},
+            {"type": "choice", "q": "Где в Femboy OS живёт исходник приложения Welcome на Python?", "options": ["apps/welcome/main.py", "/bin/welcome", "modules/theme.nix", "hosts/femboy"], "answer": 0, "explain": "Это настоящее GTK4-приложение на Python. Открой его и поищи, как оно строит окно."}
+          ]
+        },
+        {
+          "id": "py-app-2",
+          "title": "Пакуем Python-программу",
+          "xp": 30,
+          "exercises": [
+            {"type": "read", "title": "Python с нужными библиотеками", "text": "Чтобы дать программе библиотеки, собери интерпретатор с ними: python3.withPackages (p: [ p.requests ]). Именно так сделано приложение Welcome: ему нужен p.pygobject3 для GTK. Зависимости описаны в Nix, поэтому программа работает на любой Femboy OS одинаково."},
+            {"type": "fill", "q": "python3.___ (p: [ p.requests ])", "accepts": ["withPackages"], "example": "withPackages", "explain": "Результат — Python, в котором библиотека requests уже есть."},
+            {"type": "choice", "q": "Какая библиотека нужна Python, чтобы рисовать окна GTK?", "options": ["pygobject3", "numpy", "flask", "pytest"], "answer": 0, "explain": "PyGObject даёт доступ к GTK4 и libadwaita — как в приложении Welcome и в интерфейсе Nixi."},
+            {"type": "command", "q": "Запусти пакет hello из nixpkgs без установки.", "accepts": ["nix run nixpkgs#hello"], "example": "nix run nixpkgs#hello", "explain": "nix run собирает и запускает программу из flake. Так же можно будет запускать и твои пакеты."}
+          ]
+        }
+      ]
+    }
+  ]
+}

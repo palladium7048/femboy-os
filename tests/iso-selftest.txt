@@ -1,0 +1,14 @@
+# One shell command per line; run by tests/iso_serial.py inside the live system.
+id
+head -3 /etc/os-release
+cat /etc/femboy-os/live /etc/femboy-os/installer-profile
+pkaction --action-id org.femboyos.installer --verbose
+ls /etc/polkit-1/rules.d
+grep -l femboyos /etc/polkit-1/rules.d/*
+readlink -f "$(command -v calamares)"
+command -v nixi femboy-agentd femboy-nixi femboy-update femboy-doctor femboy-backup femboy-snapshot femboy-recovery femboy-app-install femboy-app-catalog femboy-app-center femboy-welcome nekobox
+nixi learn status
+systemctl --user is-active femboy-agentd || true
+ls -la "$XDG_RUNTIME_DIR/nixi.sock" || true
+nixi chat hi || true
+ls /usr/share/icons /run/current-system/sw/share/icons/hicolor/512x512/apps 2>/dev/null | head
